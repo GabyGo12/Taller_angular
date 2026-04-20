@@ -1,0 +1,82 @@
+<div class="container mt-4">
+  <div class="row">
+
+    <!-- Tabla -->
+    <div class="col-md-8">
+      <h2 class="mb-3">Series de TV</h2>
+
+      <p>Total series cargadas: {{ series.length }}</p>
+
+      <table class="table table-striped">
+        <thead class="table-dark">
+          <tr>
+            <th>#</th>
+            <th>Nombre</th>
+            <th>Canal</th>
+            <th>Temporadas</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (s of series; track s) {
+          <tr>
+            <td>{{ s.id }}</td>
+
+            <td>
+              <a href="javascript:void(0)" (click)="selectSerie(s)">
+                {{ s.name }}
+              </a>
+            </td>
+
+            <td>{{ s.channel }}</td>
+
+            <td [class.text-danger]="s.seasons > 6"
+                [class.fw-bold]="s.seasons > 6">
+              {{ s.seasons }}
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+
+      <p>
+        <strong>Promedio de temporadas:</strong>
+        {{ averageSeasons | number:'1.0-2' }}
+      </p>
+    </div>
+
+    <!-- Card detalle -->
+    <div class="col-md-4">
+
+      @if (selectedSerie) {
+      <div class="card">
+
+        <img
+          [src]="selectedSerie.poster"
+          class="card-img-top"
+          [alt]="selectedSerie.name">
+
+        <div class="card-body">
+          <h5 class="card-title">
+            {{ selectedSerie.name }}
+          </h5>
+
+          <p class="card-text">
+            {{ selectedSerie.description }}
+          </p>
+
+          <a
+            [href]="selectedSerie.webpage"
+            target="_blank"
+            class="btn btn-primary">
+            Visitar página
+          </a>
+        </div>
+
+      </div>
+      }
+
+    </div>
+
+  </div>
+</div>
